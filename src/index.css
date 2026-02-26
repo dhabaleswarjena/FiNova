@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 142 72% 48%;
+    --primary-foreground: 0 0% 3%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 142 72% 48%;
+    --accent-foreground: 0 0% 3%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 142 72% 48%;
+
+    --radius: 0.75rem;
+
+    --neon-glow: 0 0 20px hsl(142 72% 48% / 0.4), 0 0 40px hsl(142 72% 48% / 0.2);
+    --neon-glow-strong: 0 0 20px hsl(142 72% 48% / 0.6), 0 0 60px hsl(142 72% 48% / 0.3), 0 0 100px hsl(142 72% 48% / 0.1);
+    --glass-bg: hsl(0 0% 6% / 0.8);
+    --glass-border: hsl(0 0% 20% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer utilities {
+  .neon-text {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 10px hsl(142 72% 48% / 0.5), 0 0 20px hsl(142 72% 48% / 0.3);
+  }
+
+  .neon-border {
+    border-color: hsl(var(--primary));
+    box-shadow: var(--neon-glow);
+  }
+
+  .neon-glow-box {
+    box-shadow: var(--neon-glow);
+  }
+
+  .neon-glow-strong {
+    box-shadow: var(--neon-glow-strong);
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .gradient-bg-animated {
+    background: linear-gradient(135deg, hsl(0 0% 3%) 0%, hsl(142 40% 5%) 50%, hsl(0 0% 3%) 100%);
+    background-size: 400% 400%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 10px hsl(142 72% 48% / 0.5), 0 0 20px hsl(142 72% 48% / 0.3); }
+    50% { text-shadow: 0 0 20px hsl(142 72% 48% / 0.8), 0 0 40px hsl(142 72% 48% / 0.5), 0 0 60px hsl(142 72% 48% / 0.3); }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes checkmark-draw {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  .checkmark-animate {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: checkmark-draw 0.8s ease-out forwards 0.3s;
+  }
+}
